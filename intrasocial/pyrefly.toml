@@ -1,0 +1,4 @@
+project-includes = ["backend", "frontend", "tests", "scripts"]
+search-path = ["."]
+python-version = "3.11"
+python-interpreter-path = "C:/Users/SANJAY S/AppData/Local/Programs/Python/Python311/python.exe"

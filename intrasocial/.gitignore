@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets & Environment Files (Never commit!)
+.env
+.env.prod
+.env.local
+
+# Local Database & Backups
+*.db
+*.db-wal
+*.db-shm
+backups/
+
+# User Uploads (preserve folder structure only)
+uploads/posts/*
+uploads/profiles/*
+!uploads/posts/.gitkeep
+!uploads/profiles/.gitkeep
+

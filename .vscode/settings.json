@@ -1,0 +1,9 @@
+{
+    "python.defaultInterpreterPath": "C:\\Users\\SANJAY S\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+    "python.analysis.extraPaths": [
+        "./intrasocial"
+    ],
+    "python.autoComplete.extraPaths": [
+        "./intrasocial"
+    ]
+}

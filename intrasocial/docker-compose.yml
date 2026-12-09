@@ -1,0 +1,87 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: intrasocial-backend
+    env_file:
+      - .env.prod
+    environment:
+      DATABASE_PATH: /app/data/intrasocial.db
+      UPLOAD_DIR: /app/uploads
+      BACKEND_HOST: 0.0.0.0
+      BACKEND_PORT: 8000
+    volumes:
+      - db_data:/app/data
+      - uploads_data:/app/uploads
+    expose:
+      - "8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    networks:
+      - intrasocial_net
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: intrasocial-frontend
+    env_file:
+      - .env.prod
+    environment:
+      API_BASE_URL: http://backend:8000
+      UPLOAD_DIR: /app/uploads
+      FRONTEND_HOST: 0.0.0.0
+      FRONTEND_PORT: 8501
+    volumes:
+      - uploads_data:/app/uploads:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    expose:
+      - "8501"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - intrasocial_net
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: intrasocial-caddy
+    env_file:
+      - .env.prod
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      frontend:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - intrasocial_net
+
+volumes:
+  db_data:
+  uploads_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  intrasocial_net:
+    driver: bridge
+

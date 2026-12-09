@@ -1,0 +1,12 @@
+{
+    "include": [
+        "backend",
+        "frontend",
+        "tests",
+        "scripts"
+    ],
+    "extraPaths": [
+        "."
+    ],
+    "pythonVersion": "3.11"
+}
